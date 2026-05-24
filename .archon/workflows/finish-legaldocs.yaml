@@ -1,22 +1,8 @@
 name: finish-legaldocs
 description: Build the remaining pages from the PRD
 provider: pi
-model: google/antigravity
 
 nodes:
   - id: implement
     command: archon-implement-tasks
     provider: pi
-    model: google/antigravity
-    prompt: |
-      Read PRD.md carefully. 
-      I have already built the Home page, Rent Agreement, NDA, Affidavit, Freelance Contract, Resignation Letter, Disclaimer, and Privacy Policy.
-      
-      Please build the following remaining pages:
-      1. Experience Letter generator (app/experience-letter/page.tsx)
-      2. Power of Attorney generator (app/power-of-attorney/page.tsx)
-      3. Partnership Deed generator (app/partnership-deed/page.tsx)
-      4. Legal Notice generator (app/legal-notice/page.tsx)
-      
-      Follow the exact same pattern used in the existing pages: Next.js App Router, Tailwind CSS styling, Lucide React icons, and jsPDF + html2canvas for client-side PDF generation.
-      Make sure to include a left-side smart form, a right-side live preview, and a Download PDF button on each page.

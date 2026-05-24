@@ -2,4 +2,4 @@ worktree:
   baseBranch: main
 assistants:
   pi:
-    model: google/antigravity
+    provider: pi
