@@ -2,30 +2,30 @@ name: build-legaldocs
 description: Build the LegalDocs.in website from PRD — plan, implement, validate
 
 provider: pi
-model: google/antigravity
+model: google/gemini-3.5-flash
 
 nodes:
   - id: plan
     command: archon-create-plan
     provider: pi
-    model: google/antigravity
+    model: google/gemini-2.5-flash
 
   - id: implement
     command: archon-implement-tasks
     provider: pi
-    model: google/antigravity
+    model: google/gemini-2.5-flash
     depends_on: [plan]
 
   - id: review
     command: archon-code-review-agent
     provider: pi
-    model: google/antigravity
+    model: google/gemini-2.5-flash
     depends_on: [implement]
     context: fresh
 
   - id: fix
     command: archon-implement-review-fixes
     provider: pi
-    model: google/antigravity
+    model: google/gemini-2.5-flash
     depends_on: [review]
     context: fresh
